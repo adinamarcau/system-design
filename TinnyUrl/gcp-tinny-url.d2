@@ -1,0 +1,34 @@
+
+direction: right
+
+gcp: {
+    
+    User: {
+        icon: https://icons.terrastruct.com/gcp%2FProducts%20and%20services%2FNetworking%2FCloud%20Load%20Balancing.svg
+        label: "Users"
+    }
+
+    LoadBalancer: {
+        icon: https://icons.terrastruct.com/gcp%2FProducts%20and%20services%2FNetworking%2FCloud%20Load%20Balancing.svg
+        #label: "Cloud Load Balancer"
+    }
+
+    Redis: {
+        icon: https://icons.terrastruct.com/gcp%2FProducts%20and%20services%2FDatabases%2FCloud%20Memorystore.svg
+        label: "Redis"
+    }
+
+    CloudRun: {
+        icon:https://icons.terrastruct.com/gcp%2FProducts%20and%20services%2FCompute%2FCloud%20Run.svg
+    }
+
+    CloudSql: {
+        icon: https://icons.terrastruct.com/gcp%2FProducts%20and%20services%2FDatabases%2FCloud%20SQL.svg
+    }
+}
+
+gcp.User -> gcp.LoadBalancer: /get
+gcp.User -> gcp.LoadBalancer: /post
+gcp.LoadBalancer -> gcp.CloudRun
+gcp.CloudRun -> gcp.CloudSql
+gcp.CloudRun -> gcp.Redis: Get from cache

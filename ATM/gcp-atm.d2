@@ -1,0 +1,30 @@
+
+
+#direction: right
+
+ATM:{
+}
+
+API-Gateway:{
+}
+
+backend:{
+
+}
+
+core:{
+
+}
+
+BankNetwork:{
+
+}
+
+ATM -> BankNetwork
+BankNetwork -> API-Gateway
+API-Gateway -> backend: get:/auth
+API-Gateway -> backend: get:/curency
+API-Gateway -> backend: post:/withdrawn
+backend -> queue: Notify
+queue -> other-systems
+backend -> core
